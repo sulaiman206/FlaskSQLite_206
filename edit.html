@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Buku</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1 class="title">Edit Buku</h1>
+
+        <form method="POST" class="form">
+
+            <label for="judul">Judul Buku:</label>
+
+            <input
+                type="text"
+                id="judul"
+                name="judul"
+                value="{{ book['judul'] }}"
+                maxlength="100"
+                required
+            >
+
+            <label for="penulis">Penulis:</label>
+
+            <input
+                type="text"
+                id="penulis"
+                name="penulis"
+                value="{{ book['penulis'] }}"
+                maxlength="100"
+                required
+            >
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn btn-primary">
+                    Update
+                </button>
+
+                <a href="{{ url_for('index') }}" class="btn btn-edit">
+                    Kembali
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

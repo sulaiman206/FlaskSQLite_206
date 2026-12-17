@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1 class="title">Book Management System</h1>
+
+        <div class="top-actions">
+            <a href="{{ url_for('add') }}" class="btn btn-primary">
+                + Tambah Buku
+            </a>
+        </div>
+
+        <div class="card-list">
+
+            {% for book in books %}
+
+            <div class="card">
+
+                <h3>{{ book['judul'] }}</h3>
+
+                <p>{{ book['penulis'] }}</p>
+
+                <div class="card-actions">
+
+                    <a href="{{ url_for('edit', id=book['id']) }}"
+                       class="btn btn-edit">
+                        Edit
+                    </a>
+
+                    <form action="{{ url_for('delete', id=book['id']) }}"
+                          method="POST"
+                          onsubmit="return confirm('Yakin ingin menghapus buku ini?');">
+
+                        <button type="submit" class="btn btn-danger">
+                            Hapus
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <p class="empty">
+                Belum ada buku. Silakan tambahkan buku baru!
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>
